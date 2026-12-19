@@ -4,43 +4,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIMON X FIRE</title>
+<title>RIMON X FIRE V5</title>
 <style>
-body {
-  background:#101010;
-  color:white;
-  font-family:Arial;
-  text-align:center;
+*{box-sizing:border-box}
+body{
+  margin:0;
   padding:20px;
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
 }
-.box {
-  background:#252525;
-  padding:25px;
-  border:1px solid red;
-  border-radius:20px;
-  margin-top:40px;
+.box{
+  max-width:500px;
+  margin:45px auto;
+  padding:30px 20px;
+  background:#202020;
+  border:1px solid #ff3030;
+  border-radius:25px;
+  box-shadow:0 0 20px #ff303033;
 }
-h1 {color:#ff3030;}
-input,button {
+h1{color:#ff3030}
+h3{margin-bottom:30px}
+input,button{
   width:100%;
-  padding:15px;
+  padding:16px;
   margin:10px 0;
   border:0;
-  border-radius:10px;
-  box-sizing:border-box;
+  border-radius:12px;
   font-size:16px;
 }
-button {
+button{
   background:#ff3030;
   color:white;
   font-weight:bold;
 }
-.info {
-  background:#383838;
-  padding:15px;
-  border-radius:10px;
-  margin-top:15px;
+button:active{opacity:.7}
+.info{
+  background:#303030;
+  padding:20px;
+  margin-top:20px;
+  border-radius:15px;
+  text-align:left;
+  line-height:2;
 }
+#msg{color:#ff7777}
+footer{color:#888;margin-top:25px}
 </style>
 </head>
 <body>
@@ -48,45 +57,44 @@ button {
 <h1>🔥 RIMON X FIRE</h1>
 <h3>FREE FIRE PLAYER TRACKER</h3>
 
-<input id="uid" placeholder="Enter Free Fire UID">
+<input id="uid" type="text" placeholder="Enter Free Fire UID">
 
-<button onclick="checkUID()">SEARCH PLAYER</button>
+<button onclick="searchPlayer()">SEARCH PLAYER</button>
 
 <div class="info">
-<p id="player">Player UID: Not checked</p>
-<p>Player Level: Not available</p>
-<p>Total Likes: Not available</p>
+<p id="player">Player: Not checked</p>
+<p id="level">Level: Not available</p>
+<p id="likes">Total Likes: Not available</p>
 </div>
 
 <p id="msg">WELCOME TO RIMON X FIRE</p>
 
 <button onclick="resetData()">RESET</button>
-<p>RIMON X FIRE V5.0</p>
+
+<footer>RIMON X FIRE V5.0</footer>
 </div>
 
 <script>
-function checkUID() {
- const uid = document.getElementById("uid").value.trim();
+function searchPlayer(){
+ const uid=document.getElementById("uid").value.trim();
 
- if(!/^[0-9]{5,15}$/.test(uid)) {
-  document.getElementById("msg").innerText =
-  "Please enter a valid UID!";
+ if(!/^[0-9]{5,15}$/.test(uid)){
+  document.getElementById("msg").innerText="Please enter a valid UID!";
   return;
  }
 
- document.getElementById("player").innerText =
- "Player UID: " + uid;
-
- document.getElementById("msg").innerText =
- "UID accepted! Official API required for live data.";
+ document.getElementById("player").innerText="Player UID: "+uid;
+ document.getElementById("level").innerText="Level: API required";
+ document.getElementById("likes").innerText="Likes: API required";
+ document.getElementById("msg").innerText="UID accepted! Connect an authorized API for live data.";
 }
 
-function resetData() {
- document.getElementById("uid").value = "";
- document.getElementById("player").innerText =
- "Player UID: Not checked";
- document.getElementById("msg").innerText =
- "WELCOME TO RIMON X FIRE";
+function resetData(){
+ document.getElementById("uid").value="";
+ document.getElementById("player").innerText="Player: Not checked";
+ document.getElementById("level").innerText="Level: Not available";
+ document.getElementById("likes").innerText="Total Likes: Not available";
+ document.getElementById("msg").innerText="WELCOME TO RIMON X FIRE";
 }
 </script>
 </body>
