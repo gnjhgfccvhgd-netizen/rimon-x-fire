@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIMON X FIRE</title>
+<style>
+body {
+  background:#101010;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+.box {
+  background:#252525;
+  padding:25px;
+  border:1px solid red;
+  border-radius:20px;
+  margin-top:40px;
+}
+h1 {color:#ff3030;}
+input,button {
+  width:100%;
+  padding:15px;
+  margin:10px 0;
+  border:0;
+  border-radius:10px;
+  box-sizing:border-box;
+  font-size:16px;
+}
+button {
+  background:#ff3030;
+  color:white;
+  font-weight:bold;
+}
+.info {
+  background:#383838;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🔥 RIMON X FIRE</h1>
+<h3>FREE FIRE PLAYER TRACKER</h3>
+
+<input id="uid" placeholder="Enter Free Fire UID">
+
+<button onclick="checkUID()">SEARCH PLAYER</button>
+
+<div class="info">
+<p id="player">Player UID: Not checked</p>
+<p>Player Level: Not available</p>
+<p>Total Likes: Not available</p>
+</div>
+
+<p id="msg">WELCOME TO RIMON X FIRE</p>
+
+<button onclick="resetData()">RESET</button>
+<p>RIMON X FIRE V5.0</p>
+</div>
+
+<script>
+function checkUID() {
+ const uid = document.getElementById("uid").value.trim();
+
+ if(!/^[0-9]{5,15}$/.test(uid)) {
+  document.getElementById("msg").innerText =
+  "Please enter a valid UID!";
+  return;
+ }
+
+ document.getElementById("player").innerText =
+ "Player UID: " + uid;
+
+ document.getElementById("msg").innerText =
+ "UID accepted! Official API required for live data.";
+}
+
+function resetData() {
+ document.getElementById("uid").value = "";
+ document.getElementById("player").innerText =
+ "Player UID: Not checked";
+ document.getElementById("msg").innerText =
+ "WELCOME TO RIMON X FIRE";
+}
+</script>
+</body>
+</html>
